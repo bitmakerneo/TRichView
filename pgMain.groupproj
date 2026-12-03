@@ -1,0 +1,60 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{4887922E-8FF8-4CB6-8B09-D7CF9E2DFD0A}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="res\GenerateRichViewIcons.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="test\RichViewTests.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="demo\RichViewDemo.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="GenerateRichViewIcons">
+        <MSBuild Projects="res\GenerateRichViewIcons.dproj"/>
+    </Target>
+    <Target Name="GenerateRichViewIcons:Clean">
+        <MSBuild Projects="res\GenerateRichViewIcons.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="GenerateRichViewIcons:Make">
+        <MSBuild Projects="res\GenerateRichViewIcons.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="RichViewTests">
+        <MSBuild Projects="test\RichViewTests.dproj"/>
+    </Target>
+    <Target Name="RichViewTests:Clean">
+        <MSBuild Projects="test\RichViewTests.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="RichViewTests:Make">
+        <MSBuild Projects="test\RichViewTests.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="RichViewDemo">
+        <MSBuild Projects="demo\RichViewDemo.dproj"/>
+    </Target>
+    <Target Name="RichViewDemo:Clean">
+        <MSBuild Projects="demo\RichViewDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="RichViewDemo:Make">
+        <MSBuild Projects="demo\RichViewDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="GenerateRichViewIcons;RichViewTests;RichViewDemo"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="GenerateRichViewIcons:Clean;RichViewTests:Clean;RichViewDemo:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="GenerateRichViewIcons:Make;RichViewTests:Make;RichViewDemo:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
