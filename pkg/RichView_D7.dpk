@@ -30,6 +30,7 @@ requires
   vcl;
 
 contains
+  RichViewCoreEngine in '..\src\RichViewCoreEngine.pas',
   RichViewCore in '..\src\RichViewCore.pas',
   RichViewReg in 'RichViewReg.pas';
 

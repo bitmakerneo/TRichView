@@ -10,11 +10,14 @@ del /F /S pkg\RichView_D13.res
 
 call :CleanFolder "."
 call :CleanFolder "demo"
+call :CleanFolder "demo.fmx"
 call :CleanFolder "pkg"
+call :CleanFolder "pkg.fmx"
 call :CleanFolder "res"
 call :CleanFolder "src"
 call :CleanFolder "test"
 call :CleanFolder "test\dunit"
+call :CleanFolder "test.fmx"
 
 pause
 

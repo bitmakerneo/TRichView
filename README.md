@@ -1,21 +1,21 @@
-# TRichView Modernized Core (Delphi 7 - Delphi 13, x86 / x64)
+# TRichView Modernized Core (Delphi 7 - Delphi 13, VCL & FireMonkey)
 
 [English](README.md) | [Русский](README.ru.md)
 
-A modernized, single-unit, open-source refactoring of the classic freeware **TRichView 0.5.x** VCL component originally created by **Sergey Tkachenko** (1997-2001).
+A modernized, cross-platform, open-source refactoring of the classic freeware **TRichView 0.5.x** component originally created by **Sergey Tkachenko** (1997-2001).
 
-This project serves as a clean, lightweight, dependency-free foundation for rich text rendering, printing, and extensions (such as [TMarkdownView](https://github.com/bitmakerneo/TMarkdownView) and future FireMonkey targets).
+This project serves as a clean, lightweight, dependency-free foundation for rich text rendering, tables, printing, and extensions (such as [TMarkdownView](https://github.com/bitmakerneo/TMarkdownView)) across **VCL** and **FireMonkey (FMX)**.
 
 ![TRichView Demo](docs/preview.jpg)
 
 ## Key Improvements over Original 0.5.x
-* **Single-Unit Architecture (`src/RichViewCore.pas`):** Consolidated `RichView.pas`, `RVStyle.pas`, `RVScroll.pas`, `PtblRV.pas`, and `RV_Save.inc` into one clean runtime unit.
-* **Unified Rendering & Printing Engine (`TRVLayoutEngine` + `TRVRenderTarget`):** Eliminated duplicate drawing logic between screen rendering and `TRVPrint`. Both screen controls and printer/metafile previews use the exact same layout and rendering pipeline.
-* **Built-in Table Support (`TRVTableItem`):** Added native table rendering (`AddTable`) with column alignment (`taLeftJustify`, `taCenter`, `taRightJustify`), multi-span cell styling, automatic column shrinking with word-wrap, selection/clipboard export, and HTML `<TABLE>` generation.
+* **Cross-Platform Shared Engine (`src/RichViewCoreEngine.pas`):** Consolidated `RichView.pas`, `RVStyle.pas`, `RVScroll.pas`, `PtblRV.pas`, and `RV_Save.inc` into a clean platform-independent core (`TRVLayoutEngine`, `TRVRenderTarget`, `TRVTableItem`, `TRVStyle`), shared by both VCL (`src/RichViewCore.pas`) and FireMonkey (`src/RichViewCoreFMX.pas`).
+* **FireMonkey Support (`TRichViewFMX`, `TRVStyleFMX`, `TRVPrintFMX`):** Full FMX implementation using `TTextLayout`, `TScrollBox`, `IFMXClipboardService`, UTF-8 HTML/Text export, and cross-platform A4 page preview (`TRVPrintFMX`).
+* **Unified Rendering & Printing Pipeline:** Eliminated duplicate drawing logic between screen rendering and printing/preview. Both screen controls and page previews use the exact same layout and rendering engine.
+* **Built-in Table Support (`TRVTableItem`):** Native table rendering (`AddTable`) with column alignment (`taLeftJustify`, `taCenter`, `taRightJustify`), multi-span cell styling, automatic column shrinking with word-wrap, selection/clipboard export, and HTML `<TABLE>` generation.
 * **Unicode & 64-bit Ready:** Removed legacy ANSI 1000-byte stack buffers, Win9x 16-bit coordinate hacks, and deprecated APIs. Compiles cleanly with **0 errors, 0 warnings, and 0 hints** from **Delphi 7** up to **Delphi 13 (Win32 & Win64)** using [sgmVersions](https://github.com/bitmakerneo/sgmVersions).
-* **Vector Print Preview:** Added `TRVPrint.MakeMetafilePreview` for crisp, scalable vector page previews at any zoom level.
-* **UTF-8 Export:** Fixed HTML entity escaping and added UTF-8 encoding support in `SaveHTML` and `SaveText`.
-* **Unit Tested:** Covered by a DUnit test suite (`test/RichViewTests.dpr`) with **20 test cases** verifying styles, word wrapping, tables, pagination, selection, clipboard, and HTML/Text export.
+* **Print Preview:** Added `TRVPrint.MakeMetafilePreview` (VCL) and `TRVPrintFMX.MakePreview` (FMX) for crisp, scalable A4 page previews at any zoom level (`Fit Page`, `Page Width`, `100%`–`200%`).
+* **Unit Tested:** Covered by **20 DUnit tests** for VCL (`test/RichViewTests.dpr`) and **11 DUnitX tests** for FMX (`tests.fmx/RichViewFMXTests.dpr`).
 
 ## Related Projects
 
@@ -27,12 +27,15 @@ This project serves as a clean, lightweight, dependency-free foundation for rich
 ```text
 ├── bin/          # Compiled executables and packages (Win32 / x64)
 ├── dcu/          # Compiled unit files
-├── demo/         # Dynamic runtime demo application (no IDE installation required)
+├── demo/         # VCL dynamic runtime demo application (no IDE installation required)
+├── demo.fmx/     # FireMonkey dynamic runtime demo application
 ├── docs/         # Documentation assets and screenshots
-├── pkg/          # IDE packages (RichView_D7.dpk, RichView_D13.dpk) and component registration
+├── pkg/          # VCL IDE packages (RichView_D7.dpk, RichView_D13.dpk)
+├── pkg.fmx/      # FireMonkey IDE package (RichViewFMX_D13.dpk)
 ├── res/          # Component palette icons (.res) and icon generator utility
-├── src/          # Core runtime source code (RichViewCore.pas)
-├── test/         # DUnit test suite (RichViewTests.dpr)
+├── src/          # Core engine (RichViewCoreEngine.pas), VCL & FMX components and registration units
+├── test/         # VCL DUnit test suite (RichViewTests.dpr - 20 tests)
+├── tests.fmx/    # FMX DUnitX test suite (RichViewFMXTests.dpr - 11 tests)
 ├── LICENSE       # MIT License
 ├── README.md     # English documentation
 └── README.ru.md  # Russian documentation
@@ -41,9 +44,10 @@ This project serves as a clean, lightweight, dependency-free foundation for rich
 ## Quick Start
 
 ### 1. Dynamic Usage (Without Installing into IDE)
-You can use `TRichView`, `TRVStyle`, and `TRVPrint` directly in code by adding `src/` and [sgmVersions](https://github.com/bitmakerneo/sgmVersions) to your project search path (see `demo/RichViewDemo.dpr`):
+Add `src/` to your project search path (it already includes `sgmVersions.inc`) and use `RichViewCore` (for VCL) or `RichViewCoreFMX` (for FireMonkey):
 
 ```pascal
+// VCL example (see also demo.fmx/uMainFMX.pas for TRichViewFMX)
 uses
   RichViewCore;
 
@@ -73,15 +77,16 @@ end;
 ```
 
 ### 2. Installing into Delphi IDE
-1. Ensure [sgmVersions](https://github.com/bitmakerneo/sgmVersions) is available in your Delphi Search Path.
-2. Open the package matching your Delphi version from the `pkg/` folder:
-   * **Delphi 7:** `pkg/RichView_D7.dpk`
-   * **Delphi 13:** `pkg/RichView_D13.dpk`
-3. Click **Compile**, then **Install**.
-4. The components `TRichView`, `TRVStyle`, and `TRVPrint` will appear on the **RichView** tab of the Component Palette.
+1. Open the package(s) matching your Delphi version and framework:
+   * **VCL (Delphi 7):** `pkg/RichView_D7.dpk`
+   * **VCL (Delphi 13):** `pkg/RichView_D13.dpk`
+   * **FireMonkey (Delphi 13):** `pkg.fmx/RichViewFMX_D13.dpk`
+2. Click **Compile**, then **Install**.
+3. `TRichView`, `TRVStyle`, and `TRVPrint` will appear on the **RichView** palette tab; `TRichViewFMX`, `TRVStyleFMX`, and `TRVPrintFMX` will appear on the **RichView FMX** tab (both packages can coexist in the same IDE).
 
 ## Running Unit Tests
-Open `test/RichViewTests.dpr` in Delphi 7 or Delphi 13 (Win32 / Win64), build, and run the compiled `RichViewTests.exe` from `bin/` (Win32) or `bin/x64/` (Win64). All **20 test cases** cover styling, layout engine word-wrapping, tables, pagination, text selection, and HTML/Text export.
+* **VCL (DUnit):** Open `test/RichViewTests.dpr` in Delphi 7 or Delphi 13 (Win32 / Win64), build, and run `RichViewTests.exe` (**20 test cases**).
+* **FireMonkey (DUnitX):** Open `tests.fmx/RichViewFMXTests.dpr` (or the `pgMainFMX` project group) in Delphi 13, build, and run `RichViewFMXTests.exe` (**11 test cases**).
 
 ## Credits & License
 * **Original TRichView 0.5.x Freeware Concept & Base Code:** Copyright © 1997-2001 Sergey Tkachenko ([TRichView](http://trichview.com)).

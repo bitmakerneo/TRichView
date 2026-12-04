@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{5B4126F4-A5B3-4406-9B28-CC956793AD7D}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="test.fmx\RichViewFMXTests.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="demo.fmx\RichViewFMXDemo.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="RichViewFMXTests">
+        <MSBuild Projects="test.fmx\RichViewFMXTests.dproj"/>
+    </Target>
+    <Target Name="RichViewFMXTests:Clean">
+        <MSBuild Projects="test.fmx\RichViewFMXTests.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="RichViewFMXTests:Make">
+        <MSBuild Projects="test.fmx\RichViewFMXTests.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="RichViewFMXDemo">
+        <MSBuild Projects="demo.fmx\RichViewFMXDemo.dproj"/>
+    </Target>
+    <Target Name="RichViewFMXDemo:Clean">
+        <MSBuild Projects="demo.fmx\RichViewFMXDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="RichViewFMXDemo:Make">
+        <MSBuild Projects="demo.fmx\RichViewFMXDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="RichViewFMXTests;RichViewFMXDemo"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="RichViewFMXTests:Clean;RichViewFMXDemo:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="RichViewFMXTests:Make;RichViewFMXDemo:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

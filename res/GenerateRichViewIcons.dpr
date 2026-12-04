@@ -11,7 +11,7 @@ uses
 type
   TRVIconKind = (ikRichView, ikRVStyle, ikRVPrint);
 
-procedure GenerateRichViewIconsRes(const aOutputResFileName: string);
+procedure GenerateRichViewIconsRes(const aOutputResFileName, aSuffix: string);
 const
   ICON_SIZE = 24;
   BMP_FILE_HEADER_SIZE = SizeOf(TBitmapFileHeader);
@@ -169,9 +169,9 @@ begin
   lFileStream := TFileStream.Create(aOutputResFileName, fmCreate);
   try
     _WriteEmptyResHeader(lFileStream);
-    _SaveIconToRes(lFileStream, 'TRICHVIEW', ikRichView);
-    _SaveIconToRes(lFileStream, 'TRVSTYLE',  ikRVStyle);
-    _SaveIconToRes(lFileStream, 'TRVPRINT',  ikRVPrint);
+    _SaveIconToRes(lFileStream, 'TRICHVIEW' + aSuffix, ikRichView);
+    _SaveIconToRes(lFileStream, 'TRVSTYLE' + aSuffix,  ikRVStyle);
+    _SaveIconToRes(lFileStream, 'TRVPRINT' + aSuffix,  ikRVPrint);
   finally
     lFileStream.Free;
   end;
@@ -186,7 +186,12 @@ begin
     else
       lResFileName := ExtractFilePath(ParamStr(0)) + 'RichViewIcons.res';
 
-    GenerateRichViewIconsRes(lResFileName);
+    GenerateRichViewIconsRes(lResFileName, ''{aSuffix});
+    WriteLn('Generated: ', lResFileName);
+
+    lResFileName := ChangeFileExt(lResFileName, ''{Extension});
+    lResFileName := lResFileName + 'FMX.res';
+    GenerateRichViewIconsRes(lResFileName, 'FMX'{aSuffix});
     WriteLn('Generated: ', lResFileName);
   except
     on E: Exception do

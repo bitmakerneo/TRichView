@@ -1,0 +1,93 @@
+object frmFMXForm: TfrmFMXForm
+  Left = 0
+  Top = 0
+  Caption = 'TRichViewFMX Demo - Cross-Platform Native Engine'
+  ClientHeight = 640
+  ClientWidth = 860
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object TopBar: TLayout
+    Align = Top
+    Padding.Left = 8.000000000000000000
+    Padding.Top = 6.000000000000000000
+    Padding.Right = 8.000000000000000000
+    Padding.Bottom = 6.000000000000000000
+    Size.Width = 860.000000000000000000
+    Size.Height = 40.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    object BtnHTML: TButton
+      Align = Left
+      Margins.Right = 6.000000000000000000
+      Position.X = 8.000000000000000000
+      Position.Y = 6.000000000000000000
+      Size.Width = 110.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 0
+      Text = 'Save HTML'
+      OnClick = OnExportHTMLClick
+    end
+    object BtnText: TButton
+      Align = Left
+      Margins.Right = 6.000000000000000000
+      Position.X = 124.000000000000000000
+      Position.Y = 6.000000000000000000
+      Size.Width = 110.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 1
+      Text = 'Save Text'
+      OnClick = OnExportTextClick
+    end
+    object BtnSelectAll: TButton
+      Align = Left
+      Margins.Right = 6.000000000000000000
+      Position.X = 240.000000000000000000
+      Position.Y = 6.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 2
+      Text = 'Select All'
+      OnClick = OnSelectAllClick
+    end
+    object BtnCopy: TButton
+      Align = Left
+      Position.X = 346.000000000000000000
+      Position.Y = 6.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 3
+      Text = 'Copy'
+      OnClick = OnCopyClick
+    end
+  end
+  object BottomBar: TLayout
+    Align = Bottom
+    Padding.Left = 8.000000000000000000
+    Padding.Top = 2.000000000000000000
+    Padding.Right = 8.000000000000000000
+    Padding.Bottom = 2.000000000000000000
+    Position.Y = 614.000000000000000000
+    Size.Width = 860.000000000000000000
+    Size.Height = 26.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 1
+    object StatusLabel: TLabel
+      Align = Client
+      Size.Width = 844.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      Text = 
+        'Ready. Try selecting text, clicking links, or resizing the windo' +
+        'w.'
+      TabOrder = 0
+    end
+  end
+end

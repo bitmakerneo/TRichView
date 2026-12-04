@@ -9,7 +9,7 @@
         <AppType>Package</AppType>
         <FrameworkType>VCL</FrameworkType>
         <ProjectVersion>20.5</ProjectVersion>
-        <Platform Condition="'$(Platform)'==''">Win64</Platform>
+        <Platform Condition="'$(Platform)'==''">Win32</Platform>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
         <Base>true</Base>
@@ -111,7 +111,7 @@
         <VerInfo_Locale>1033</VerInfo_Locale>
         <DCC_BplOutput>..\bin</DCC_BplOutput>
         <DCC_DcpOutput>..\bin</DCC_DcpOutput>
-        <DCC_DcuOutput>..\dcu\x86</DCC_DcuOutput>
+        <DCC_DcuOutput>..\dcu\d13\x86</DCC_DcuOutput>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Base_Win64)'!=''">
         <DCC_Namespace>System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;$(DCC_Namespace)</DCC_Namespace>
@@ -121,7 +121,7 @@
         <VerInfo_Locale>1033</VerInfo_Locale>
         <DCC_DcpOutput>..\bin\x64</DCC_DcpOutput>
         <DCC_BplOutput>..\bin\x64</DCC_BplOutput>
-        <DCC_DcuOutput>..\dcu\x64</DCC_DcuOutput>
+        <DCC_DcuOutput>..\dcu\d13\x64</DCC_DcuOutput>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1)'!=''">
         <DCC_Define>RELEASE;$(DCC_Define)</DCC_Define>
@@ -158,6 +158,7 @@
         </DelphiCompile>
         <DCCReference Include="rtl.dcp"/>
         <DCCReference Include="vcl.dcp"/>
+        <DCCReference Include="..\src\RichViewCoreEngine.pas"/>
         <DCCReference Include="..\src\RichViewCore.pas"/>
         <DCCReference Include="RichViewReg.pas"/>
         <BuildConfiguration Include="Base">

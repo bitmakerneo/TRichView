@@ -1,21 +1,21 @@
-# TRichView Modernized Core (Delphi 7 - Delphi 13, x86 / x64)
+# TRichView Modernized Core (Delphi 7 - Delphi 13, VCL & FireMonkey)
 
 [English](README.md) | [Русский](README.ru.md)
 
-Модернизированный одномодульный рефакторинг классического бесплатного VCL-компонента **TRichView 0.5.x**, изначально созданного **Сергеем Ткаченко** (1997-2001).
+Модернизированный кроссплатформенный рефакторинг классического бесплатного компонента **TRichView 0.5.x**, изначально созданного **Сергеем Ткаченко** (1997-2001).
 
-Проект служит чистой, лёгкой и не имеющей внешних зависимостей основой для отображения форматированного текста, печати и дальнейших расширений (таких как [TMarkdownView](https://github.com/bitmakerneo/TMarkdownView) и будущая поддержка FireMonkey).
+Проект служит чистой, лёгкой и не имеющей внешних зависимостей основой для отображения форматированного текста, таблиц, печати и дальнейших расширений (таких как [TMarkdownView](https://github.com/bitmakerneo/TMarkdownView)) под **VCL** и **FireMonkey (FMX)**.
 
 ![Демонстрация TRichView](docs/preview.jpg)
 
 ## Ключевые улучшения по сравнению с оригиналом 0.5.x
-* **Одномодульная архитектура (`src/RichViewCore.pas`):** модули `RichView.pas`, `RVStyle.pas`, `RVScroll.pas`, `PtblRV.pas` и `RV_Save.inc` объединены в единый чистый runtime-модуль.
-* **Единый движок вёрстки и печати (`TRVLayoutEngine` + `TRVRenderTarget`):** устранено дублирование логики отрисовки между экраном и `TRVPrint`. Отображение в окне и предпросмотр/печать используют один и тот же конвейер вёрстки.
-* **Встроенная поддержка таблиц (`TRVTableItem`):** добавлен нативный рендеринг таблиц (`AddTable`) с выравниванием столбцов (`taLeftJustify`, `taCenter`, `taRightJustify`), стилизацией фрагментов внутри ячеек, автоматическим сжатием столбцов с переносом слов, выделением/копированием в буфер обмена и экспортом в HTML `<TABLE>`.
+* **Общее кроссплатформенное ядро (`src/RichViewCoreEngine.pas`):** модули `RichView.pas`, `RVStyle.pas`, `RVScroll.pas`, `PtblRV.pas` и `RV_Save.inc` переработаны в единое платформенно-независимое ядро (`TRVLayoutEngine`, `TRVRenderTarget`, `TRVTableItem`, `TRVStyle`), общее для VCL (`src/RichViewCore.pas`) и FireMonkey (`src/RichViewCoreFMX.pas`).
+* **Поддержка FireMonkey (`TRichViewFMX`, `TRVStyleFMX`, `TRVPrintFMX`):** полноценная реализация для FMX на базе `TTextLayout`, `TScrollBox`, `IFMXClipboardService`, экспорта в UTF-8 HTML/текст и кроссплатформенного предпросмотра страниц A4 (`TRVPrintFMX`).
+* **Единый конвейер вёрстки и печати:** устранено дублирование логики отрисовки между экраном и печатью/предпросмотром. Отображение в окне и предпросмотр страниц используют один и тот же движок.
+* **Встроенная поддержка таблиц (`TRVTableItem`):** нативный рендеринг таблиц (`AddTable`) с выравниванием столбцов (`taLeftJustify`, `taCenter`, `taRightJustify`), стилизацией фрагментов внутри ячеек, автоматическим сжатием столбцов с переносом слов, выделением/копированием в буфер обмена и экспортом в HTML `<TABLE>`.
 * **Поддержка Unicode и 64-бит:** удалены устаревшие 1000-байтные ANSI-буферы на стеке, 16-битные костыли координат Win9x и deprecated API. Компилируется без единой ошибки, предупреждения или подсказки (**0 errors, 0 warnings, 0 hints**) от **Delphi 7** до **Delphi 13 (Win32 и Win64)** с использованием [sgmVersions](https://github.com/bitmakerneo/sgmVersions).
-* **Векторный предпросмотр печати:** добавлен метод `TRVPrint.MakeMetafilePreview` для чёткого масштабирования страниц при любом зуме.
-* **Экспорт в UTF-8:** исправлено экранирование HTML-сущностей и добавлена поддержка кодировки UTF-8 в `SaveHTML` и `SaveText`.
-* **Покрытие модульными тестами:** проект включает набор тестов DUnit (`test/RichViewTests.dpr`) из **20 тестов**, проверяющих стили, перенос слов, таблицы, пагинацию, выделение, буфер обмена и экспорт в HTML/текст.
+* **Предпросмотр печати:** добавлены методы `TRVPrint.MakeMetafilePreview` (VCL) и `TRVPrintFMX.MakePreview` (FMX) для чёткого масштабирования страниц при любом зуме (`Fit Page`, `Page Width`, `100%`–`200%`).
+* **Покрытие модульными тестами:** проект включает набор из **20 тестов DUnit** для VCL (`test/RichViewTests.dpr`) и **11 тестов DUnitX** для FMX (`tests.fmx/RichViewFMXTests.dpr`).
 
 ## Связанные проекты
 
@@ -27,12 +27,15 @@
 ```text
 ├── bin/          # Скомпилированные исполняемые файлы и пакеты (Win32 / x64)
 ├── dcu/          # Скомпилированные модули (.dcu)
-├── demo/         # Демо-приложение с динамическим созданием компонентов (без установки в IDE)
+├── demo/         # VCL демо-приложение с динамическим созданием компонентов (без установки в IDE)
+├── demo.fmx/     # FireMonkey демо-приложение с динамическим созданием компонентов
 ├── docs/         # Скриншоты и материалы документации
-├── pkg/          # Пакеты IDE (RichView_D7.dpk, RichView_D13.dpk) и регистрация компонентов
+├── pkg/          # Пакеты IDE для VCL (RichView_D7.dpk, RichView_D13.dpk)
+├── pkg.fmx/      # Пакет IDE для FireMonkey (RichViewFMX_D13.dpk)
 ├── res/          # Иконки для палитры компонентов (.res) и утилита их генерации
-├── src/          # Исходный код ядра (RichViewCore.pas)
-├── test/         # Набор модульных тестов DUnit (RichViewTests.dpr)
+├── src/          # Общее ядро (RichViewCoreEngine.pas), VCL- и FMX-компоненты и модули регистрации
+├── test/         # Набор модульных тестов DUnit для VCL (RichViewTests.dpr - 20 тестов)
+├── tests.fmx/    # Набор модульных тестов DUnitX для FMX (RichViewFMXTests.dpr - 11 тестов)
 ├── LICENSE       # Лицензия MIT
 ├── README.md     # Документация на английском языке
 └── README.ru.md  # Документация на русском языке
@@ -41,9 +44,10 @@
 ## Быстрый старт
 
 ### 1. Динамическое использование (без установки в IDE)
-Вы можете создавать `TRichView`, `TRVStyle` и `TRVPrint` прямо в коде, добавив каталог `src/` и [sgmVersions](https://github.com/bitmakerneo/sgmVersions) в путь поиска проекта (см. `demo/RichViewDemo.dpr`):
+Добавьте каталог `src/` в путь поиска проекта (он уже содержит `sgmVersions.inc`) и подключите `RichViewCore` (для VCL) или `RichViewCoreFMX` (для FireMonkey):
 
 ```pascal
+// Пример для VCL (см. также demo.fmx/uMainFMX.pas для TRichViewFMX)
 uses
   RichViewCore;
 
@@ -73,15 +77,16 @@ end;
 ```
 
 ### 2. Установка в Delphi IDE
-1. Убедитесь, что путь к [sgmVersions](https://github.com/bitmakerneo/sgmVersions) добавлен в **Search Path** вашей IDE.
-2. Откройте пакет, соответствующий вашей версии Delphi, из папки `pkg/`:
-   * **Delphi 7:** `pkg/RichView_D7.dpk`
-   * **Delphi 13:** `pkg/RichView_D13.dpk`
-3. Нажмите **Compile**, затем **Install**.
-4. Компоненты `TRichView`, `TRVStyle` и `TRVPrint` появятся на вкладке **RichView** в палитре компонентов.
+1. Откройте пакет(ы), соответствующие вашей версии Delphi и библиотеке:
+   * **VCL (Delphi 7):** `pkg/RichView_D7.dpk`
+   * **VCL (Delphi 13):** `pkg/RichView_D13.dpk`
+   * **FireMonkey (Delphi 13):** `pkg.fmx/RichViewFMX_D13.dpk`
+2. Нажмите **Compile**, затем **Install**.
+3. Компоненты `TRichView`, `TRVStyle` и `TRVPrint` появятся на вкладке **RichView**, а `TRichViewFMX`, `TRVStyleFMX` и `TRVPrintFMX` — на вкладке **RichView FMX** (оба пакета могут быть установлены в IDE одновременно).
 
 ## Запуск модульных тестов
-Откройте `test/RichViewTests.dpr` в Delphi 7 или Delphi 13 (Win32 / Win64), выполните сборку и запустите скомпилированный `RichViewTests.exe` из папки `bin/` (Win32) или `bin/x64/` (Win64). Все **20 тестов** проверяют работу со стилями, вёрстку и перенос слов, таблицы, разбивку на страницы, выделение текста и экспорт в HTML/текст.
+* **VCL (DUnit):** Откройте `test/RichViewTests.dpr` в Delphi 7 или Delphi 13 (Win32 / Win64), выполните сборку и запустите `RichViewTests.exe` (**20 тестов**).
+* **FireMonkey (DUnitX):** Откройте `tests.fmx/RichViewFMXTests.dpr` (или группу проектов `pgMainFMX`) в Delphi 13, выполните сборку и запустите `RichViewFMXTests.exe` (**11 тестов**).
 
 ## Авторы и лицензия
 * **Оригинальная архитектура и базовый код TRichView 0.5.x:** Copyright © 1997-2001 Сергей Ткаченко ([TRichView](http://trichview.com)).

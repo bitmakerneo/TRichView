@@ -35,6 +35,9 @@ implementation
 
 {$R *.dfm}
 
+uses
+  RichViewCoreEngine;
+
 type
   TPreviewController = class
   public
